@@ -29,7 +29,15 @@
       <div class="header-actions">
         <span class="header-note" data-i18n="tagline">A clearer look at crop health</span>
         <button id="language-toggle" class="theme-toggle language-toggle" type="button" aria-label="Change language">हिन्दी</button>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Night mode</button>
+        <button id="theme-toggle" class="theme-toggle theme-icon-toggle" type="button" aria-label="Switch to night mode" title="Switch to night mode" aria-pressed="false">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+        </button>
       </div>
     </header>
 

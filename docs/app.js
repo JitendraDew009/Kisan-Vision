@@ -64,8 +64,8 @@ const messages = {
     disclaimer: "This photo-based check is a helpful guide, not a confirmed laboratory diagnosis. If the crop is badly affected, ask a local agricultural expert before treatment.",
     footerMessage: "Made for clearer decisions in the field.",
     footerCredit: "Created & Developed by Jitendra Dewangan",
-    themeDay: "Day mode",
-    themeNight: "Night mode",
+    themeDay: "Switch to day mode",
+    themeNight: "Switch to night mode",
     changeLanguage: "Change language",
     changeLanguageNotice: "Language changed. Check the photos again to get the analysis in {language}.",
     english: "English",
@@ -129,8 +129,8 @@ const messages = {
     disclaimer: "यह तस्वीर के आधार पर दी गई शुरुआती सलाह है, पक्की प्रयोगशाला जाँच नहीं। फसल को ज़्यादा नुकसान हो तो उपचार से पहले स्थानीय कृषि विशेषज्ञ से सलाह लें।",
     footerMessage: "खेत में बेहतर फैसलों के लिए।",
     footerCredit: "निर्माता एवं डेवलपर: जितेंद्र देवांगन",
-    themeDay: "दिन का मोड",
-    themeNight: "रात का मोड",
+    themeDay: "दिन मोड पर जाएँ",
+    themeNight: "रात मोड पर जाएँ",
     changeLanguage: "भाषा बदलें",
     changeLanguageNotice: "भाषा बदल गई है। नतीजे {language} में देखने के लिए तस्वीरों की फिर से जाँच करें।",
     english: "अंग्रेज़ी",
@@ -183,7 +183,7 @@ function setLanguage(language) {
   languageDialog.querySelector(".welcome-copy").textContent = currentLanguage === "en"
     ? "अपनी भाषा चुनें"
     : "Choose your language";
-  themeToggle.textContent = text(document.documentElement.dataset.theme === "night" ? "themeDay" : "themeNight");
+  updateThemeToggle();
   updateSelectionSummary();
   if (lastCheckedAt) {
     resultsDate.textContent = text("checkedDate", { date: formatDate(lastCheckedAt) });
@@ -217,9 +217,16 @@ for (const button of document.querySelectorAll("[data-language]")) {
 function setTheme(theme) {
   const isNight = theme === "night";
   document.documentElement.dataset.theme = isNight ? "night" : "day";
-  themeToggle.textContent = text(isNight ? "themeDay" : "themeNight");
-  themeToggle.setAttribute("aria-pressed", String(isNight));
   document.querySelector('meta[name="theme-color"]').content = isNight ? "#17231d" : "#f6f7f1";
+  updateThemeToggle();
+}
+
+function updateThemeToggle() {
+  const isNight = document.documentElement.dataset.theme === "night";
+  const label = text(isNight ? "themeDay" : "themeNight");
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
+  themeToggle.setAttribute("aria-pressed", String(isNight));
 }
 
 setLanguage(localStorage.getItem(LANGUAGE_STORAGE_KEY) || "en");
