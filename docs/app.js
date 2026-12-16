@@ -346,7 +346,7 @@ function releasePreviewUrls() {
 
 function formatDate(date) {
   return new Intl.DateTimeFormat(currentLanguage === "hi" ? "hi-IN" : "en-US", {
-    dateStyle: "medium",
+    dateStyle: "long",
     timeStyle: "short",
   }).format(date);
 }
