@@ -1,0 +1,19 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+
+# Python cache and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Uploaded images and generated local reports
+/uploads/*
+!/uploads/.gitkeep
+/result_of_sample_image*.txt
+

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f1">
+    <meta name="description" content="Clear crop health guidance from a photo of your plant.">
+    <title>Kisan Vision | Crop health, made clear</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./config.js"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <dialog id="language-dialog" class="language-dialog" aria-labelledby="language-title">
+      <p class="eyebrow">KISAN VISION</p>
+      <h1 id="language-title">Choose your language</h1>
+      <p class="welcome-copy">अपनी भाषा चुनें</p>
+      <div class="language-options">
+        <button class="button button-primary language-choice" type="button" data-language="en" autofocus>English</button>
+        <button class="button button-primary language-choice" type="button" data-language="hi" lang="hi">हिन्दी</button>
+      </div>
+    </dialog>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Kisan Vision home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>Kisan <strong>Vision</strong></span>
+      </a>
+      <div class="header-actions">
+        <span class="header-note" data-i18n="tagline">A clearer look at crop health</span>
+        <button id="language-toggle" class="theme-toggle language-toggle" type="button" aria-label="Change language">हिन्दी</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Night mode</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow" data-i18n="introEyebrow">YOUR FIELD, IN FOCUS</p>
+        <h1 id="page-title" data-i18n="pageTitle">How is your crop doing?</h1>
+        <p class="intro-copy" data-i18n="introCopy">Choose clear photos of your plant leaves. We’ll look for signs of disease and suggest what you can do next.</p>
+      </section>
+
+      <section class="upload-panel" aria-label="Upload crop photos" data-i18n-aria="uploadLabel">
+        <label class="drop-area" id="drop-area" for="image-files">
+          <span class="upload-icon" aria-hidden="true">+</span>
+          <span class="drop-title" data-i18n="choosePhotos">Choose photos from your phone</span>
+          <span class="drop-hint" data-i18n="chooseHint">Select one or more JPG or PNG images</span>
+        </label>
+        <input id="image-files" class="visually-hidden" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple>
+        <input id="camera-file" class="visually-hidden" type="file" accept="image/jpeg,image/png" capture="environment">
+        <button id="camera-button" class="button button-camera" type="button" data-i18n="cameraButton">Take a photo with camera</button>
+        <div id="selection-summary" class="selection-summary" aria-live="polite" data-i18n="noPhotos">No photos chosen yet</div>
+
+        <div class="action-row">
+          <button id="analyze-button" class="button button-primary" type="button" disabled data-i18n="analyzeButton">Check my photos</button>
+          <button id="pdf-button" class="button button-secondary" type="button" disabled data-i18n="pdfButton">Save report as PDF</button>
+        </div>
+        <p id="status-message" class="status-message" role="status" aria-live="polite" data-message-key=""></p>
+      </section>
+
+      <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow" data-i18n="resultsEyebrow">YOUR FIELD NOTES</p>
+            <h2 id="results-title" data-i18n="resultsTitle">Photo results</h2>
+          </div>
+          <span id="results-date" class="results-date"></span>
+        </div>
+        <div id="results-list" class="results-list"></div>
+        <p class="disclaimer" data-i18n="disclaimer">This photo-based check is a helpful guide, not a confirmed laboratory diagnosis. If the crop is badly affected, ask a local agricultural expert before treatment.</p>
+      </section>
+
+      <footer class="page-footer">
+        <span data-i18n="footerMessage">Made for clearer decisions in the field.</span>
+        <span class="footer-credit" data-i18n="footerCredit">Created &amp; Developed by Jitendra Dewangan</span>
+      </footer>
+    </main>
+  </body>
+</html>
